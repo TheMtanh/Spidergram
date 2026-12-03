@@ -11964,4 +11964,20 @@
     <string name="SpiderPlaylistTapRetry">Could not load. Tap to retry.</string>
     <string name="SpiderPlaylistRetry">Reload tracks</string>
     <string name="SpiderPlaylistRemoveOnly">The original chat message will not be deleted.</string>
+    <string name="SpiderCatalogMenu">Music links</string>
+    <string name="SpiderCatalogSelect">Use this channel as audio catalogue</string>
+    <string name="SpiderCatalogClear">Stop using this channel as a catalogue</string>
+    <string name="SpiderCatalogEnable">Enable auto-download in this chat</string>
+    <string name="SpiderCatalogDisable">Disable auto-download in this chat</string>
+    <string name="SpiderCatalogCaptionInfo">Add a YouTube, Spotify or Yandex Music track link to the caption of each matching audio file in this channel. Spidergram downloads the audio from Telegram only.</string>
+    <string name="SpiderCatalogBehavior">On Wi-Fi, Spidergram checks new links against the selected channel and saves found tracks in Personal playlists → From links. Other users will not see these actions.</string>
+    <string name="SpiderCatalogNoSource">Open a channel you have joined and select it as an audio catalogue from the Music links menu. Protected channels are not supported.</string>
+    <string name="SpiderCatalogEncrypted">Automatic audio lookup is disabled in encrypted chats.</string>
+    <string name="SpiderCatalogPlaylist">From links</string>
+    <string name="SpiderLinkOpenBot">Open draft in @YtbAudioBot</string>
+    <string name="SpiderLinkFindCatalog">Find audio in my channel</string>
+    <string name="SpiderLinkCatalogQueued">Searching the selected channel on Wi-Fi</string>
+    <string name="SpiderLinkBotDisclosure">The bot is operated by a third party. Only the YouTube video link will be put in the message field. The bot receives it only if you press Send. Send only links you have permission to download.</string>
+    <string name="SpiderLinkExistingDraft">A draft already exists in this chat. The new link has been copied so you can paste it without replacing the draft.</string>
+    <string name="SpiderLinkBotUnavailable">Could not open @YtbAudioBot. Try your channel or open the original link.</string>
 </resources>

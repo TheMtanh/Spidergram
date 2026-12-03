@@ -80,10 +80,10 @@ public final class SpiderMusic {
         public String name;
         public final ArrayList<Track> tracks = new ArrayList<>();
         public Playlist(String name) { this(UUID.randomUUID().toString(), name); }
-        private Playlist(String id, String name) { this.id = id; this.name = name; }
+        Playlist(String id, String name) { this.id = id; this.name = name; }
     }
 
-    private static SharedPreferences prefs(int account) {
+    static SharedPreferences prefs(int account) {
         long self = UserConfig.getInstance(account).getClientUserId();
         if (self == 0) return null;
         return ApplicationLoader.applicationContext.getSharedPreferences("spider_music_" + self, Context.MODE_PRIVATE);

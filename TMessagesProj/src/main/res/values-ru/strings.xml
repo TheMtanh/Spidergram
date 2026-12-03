@@ -285,4 +285,20 @@
     <string name="SpiderPlaylistTapRetry">Не удалось загрузить. Нажми, чтобы повторить.</string>
     <string name="SpiderPlaylistRetry">Загрузить треки заново</string>
     <string name="SpiderPlaylistRemoveOnly">Сообщение в исходном чате не будет удалено.</string>
+    <string name="SpiderCatalogMenu">Музыка по ссылкам</string>
+    <string name="SpiderCatalogSelect">Выбрать этот канал источником аудио</string>
+    <string name="SpiderCatalogClear">Перестать использовать этот канал как источник</string>
+    <string name="SpiderCatalogEnable">Включить автоскачивание в этом чате</string>
+    <string name="SpiderCatalogDisable">Отключить автоскачивание в этом чате</string>
+    <string name="SpiderCatalogCaptionInfo">Добавь ссылку YouTube, Spotify или Яндекс Музыки в подпись к соответствующему аудио в этом канале. Spidergram скачивает аудио только из Telegram.</string>
+    <string name="SpiderCatalogBehavior">По Wi-Fi Spidergram сверяет новые ссылки с выбранным каналом и сохраняет найденные треки в «Личные плейлисты → По ссылкам». Другие участники этих действий не видят.</string>
+    <string name="SpiderCatalogNoSource">Открой канал, на который ты подписан, и выбери его как источник аудио через меню «Музыка по ссылкам». Каналы с защитой контента не поддерживаются.</string>
+    <string name="SpiderCatalogEncrypted">Автопоиск аудио недоступен в зашифрованных чатах.</string>
+    <string name="SpiderCatalogPlaylist">По ссылкам</string>
+    <string name="SpiderLinkOpenBot">Открыть черновик в @YtbAudioBot</string>
+    <string name="SpiderLinkFindCatalog">Найти аудио в своём канале</string>
+    <string name="SpiderLinkCatalogQueued">Поиск в выбранном канале по Wi-Fi</string>
+    <string name="SpiderLinkBotDisclosure">Бот сторонний. В поле сообщения будет только ссылка на видео YouTube. Бот получит её, только если ты нажмёшь «Отправить». Используй это для материалов, которые разрешено скачивать.</string>
+    <string name="SpiderLinkExistingDraft">В чате с ботом уже есть черновик. Новая ссылка скопирована: её можно вставить вручную, не стирая черновик.</string>
+    <string name="SpiderLinkBotUnavailable">Не удалось открыть @YtbAudioBot. Попробуй свой канал или открой оригинальную ссылку.</string>
 </resources>

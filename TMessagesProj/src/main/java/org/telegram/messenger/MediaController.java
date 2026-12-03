@@ -117,6 +117,7 @@ import org.telegram.ui.Stories.recorder.StoryEntry;
 
 import org.telegram.messenger.spidergram.SpiderMedia;
 import org.telegram.messenger.spidergram.SpiderMusic;
+import org.telegram.messenger.spidergram.SpiderMusicCatalog;
 import org.telegram.messenger.spidergram.SpiderMusicQueue;
 import org.telegram.messenger.spidergram.SpiderMusicPrefetchBudget;
 
@@ -1597,6 +1598,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                 NotificationCenter.getInstance(a).addObserver(MediaController.this, NotificationCenter.removeAllMessagesFromDialog);
                 NotificationCenter.getInstance(a).addObserver(MediaController.this, NotificationCenter.musicDidLoad);
                 NotificationCenter.getInstance(a).addObserver(MediaController.this, NotificationCenter.mediaDidLoad);
+                NotificationCenter.getInstance(a).addObserver(MediaController.this, NotificationCenter.didUpdateConnectionState);
                 NotificationCenter.getInstance(a).addObserver(MediaController.this, NotificationCenter.musicListLoaded);
                 NotificationCenter.getGlobalInstance().addObserver(MediaController.this, NotificationCenter.playerDidStartPlaying);
             }
@@ -1965,6 +1967,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
             }
             long channelId = (Long) args[1];
             ArrayList<Integer> markAsDeletedMessages = (ArrayList<Integer>) args[0];
+            if (!scheduled) SpiderMusicCatalog.get(account).onSourceMessagesDeleted(channelId, markAsDeletedMessages);
             if (playingMessageObject != null) {
                 if (channelId == playingMessageObject.messageOwner.peer_id.channel_id) {
                     if (markAsDeletedMessages.contains(playingMessageObject.getId())) {
@@ -2019,8 +2022,12 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                 checkIsNextMediaFileDownloaded();
                 spiderExtendMusicHistory(true);
             }
+        } else if (id == NotificationCenter.didUpdateConnectionState) {
+            SpiderMusicCatalog.get(account).pump();
         } else if (id == NotificationCenter.mediaDidLoad) {
             int guid = (Integer) args[3];
+            SpiderMusicCatalog.get(account).onMediaPage((Long) args[0], guid, (Integer) args[4],
+                (ArrayList<MessageObject>) args[2], (Boolean) args[5]);
             if (guid == playlistClassGuid && playingMessageObject != null) {
                 long did = (Long) args[0];
                 int type = (Integer) args[4];
@@ -2057,10 +2064,11 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                 }
             }
         } else if (id == NotificationCenter.didReceiveNewMessages) {
-            boolean scheduled = (Boolean) args[2];
+            boolean scheduled = (args[2] instanceof Boolean) && (Boolean) args[2];
             if (scheduled) {
                 return;
             }
+            SpiderMusicCatalog.get(account).onNewMessages((Long) args[0], (ArrayList<MessageObject>) args[1]);
             if (voiceMessagesPlaylist != null && !voiceMessagesPlaylist.isEmpty()) {
                 MessageObject messageObject = voiceMessagesPlaylist.get(0);
                 long did = (Long) args[0];
